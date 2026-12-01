@@ -324,6 +324,27 @@ html.exam-mode .sticky-note::before { background: rgba(255, 255, 255, 0.14); }
 .progress > span { display: block; height: 100%; background: var(--green); border-radius: 99px; transition: width 0.4s ease; }
 .cover .progress { background: rgba(0, 0, 0, 0.3); }
 .cover .progress > span { background: var(--highlight); }
+.cover-badge {
+  align-self: flex-start; margin-top: 10px;
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 99px;
+}
+.cover-badge.live { background: var(--highlight); color: #1e2a38; box-shadow: 0 1px 0 rgba(0,0,0,0.25); }
+.cover-badge.soon { background: rgba(255, 255, 255, 0.14); border: 1.5px dashed rgba(255, 255, 255, 0.7); color: #fff; }
+
+/* Shelf stream/semester switcher — a ruled index card pinned above the shelf */
+.switcher { margin-bottom: 6px; position: relative; }
+.switcher::before {
+  content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+  width: 92px; height: 18px; background: rgba(255, 240, 168, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.05); border-radius: 2px;
+}
+.switcher-foot {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed var(--sheet-edge);
+}
+.switcher-note { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.55; flex: 1; min-width: 220px; }
 
 /* chapter list */
 .chapter-row {
@@ -437,6 +458,22 @@ html.exam-mode .key-points h4 { color: var(--blue); }
   margin-top: 22px; padding: 12px 16px; border: 1.5px dashed var(--pencil); border-radius: 10px;
   color: var(--ink-soft); font-size: 0.88rem; line-height: 1.6; background: var(--sheet);
 }
+.pyq-badge {
+  font-family: var(--font-mono); font-weight: 700; font-size: 0.78rem; color: var(--blue);
+  min-width: 58px; padding: 8px 6px; text-align: center; flex-shrink: 0;
+  border: 2px solid var(--blue-wash); border-radius: 10px; background: var(--blue-wash);
+}
+.solution-box {
+  margin: 14px 0 4px; border: 1.5px solid var(--green); border-radius: 12px;
+  background: var(--green-wash); padding: 4px 16px 12px;
+}
+.solution-box summary {
+  cursor: pointer; font-weight: 700; color: var(--green); padding: 10px 0 4px;
+  font-family: var(--font-display); font-size: 1rem; list-style: none;
+}
+.solution-box summary::-webkit-details-marker { display: none; }
+.solution-box ol { margin: 6px 0 4px; padding-left: 20px; line-height: 1.8; font-size: 0.96rem; }
+.solution-box li { margin-bottom: 7px; }
 
 /* ---------- Forms / settings / onboarding ---------- */
 .field { margin-bottom: 16px; }

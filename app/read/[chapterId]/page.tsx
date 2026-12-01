@@ -54,9 +54,16 @@ export default function ReaderPage({ params }: { params: Promise<{ chapterId: st
         <p style={{ color: "var(--pencil)", margin: "0 0 8px", fontSize: "0.9rem" }}>
           আনুমানিক পড়ার সময় {chapter.minutes} মিনিট · প্রতিটা অংশের শেষে <b>Easy ভাষায়</b> খুললেই সহজ ব্যাখ্যা পাবে
         </p>
+        <p style={{ color: "var(--ink-soft)", margin: "0 0 4px", fontSize: "0.94rem", lineHeight: 1.65 }}>
+          এই notes <b>পুরো বইয়ের copy নয়</b> — শুধু সেই topic গুলোই আছে যেগুলো পরীক্ষায় বারবার আসে, গুরুত্ব অনুযায়ী সাজানো।
+          যেই অংশে <Stamp tone="red" tilt={-3}>পরীক্ষায় বারবার আসে</Stamp> stamp দেখবে, সেটা সবচেয়ে বেশি গুরুত্ব দিয়ে পড়ো।
+        </p>
         {chapter.sections.map((sec, i) => (
           <section key={i}>
-            <h2>{sec.heading}</h2>
+            <h2>
+              {sec.heading}{" "}
+              {sec.hot ? <Stamp tone="red" tilt={-3}>পরীক্ষায় বারবার আসে</Stamp> : null}
+            </h2>
             {sec.body.map((p, j) => (
               <p key={j}>{p}</p>
             ))}

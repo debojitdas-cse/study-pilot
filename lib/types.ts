@@ -18,6 +18,7 @@ export interface Settings {
 
 export interface NoteSection {
   heading: string;
+  hot?: boolean; // exam-repeat topic — reader shows a "পরীক্ষায় বারবার আসে" stamp
   body: string[];
   points?: string[];
   easy: string; // "Easy ভাষায়" simple explanation
@@ -39,6 +40,24 @@ export interface Subject {
   cover: string; // css colour for the notebook cover
   tagline: string;
   chapters: string[]; // chapter ids (only for the live content pack)
+}
+
+/**
+ * One subject on the curriculum shelf (lib/curriculum.ts).
+ * hasContent = true only when a full authored pack (chapters/reader)
+ * exists for it — currently the 4 CSE Semester 3 subjects.
+ */
+export interface CurriculumSubject {
+  id: string; // slug, unique across all streams/semesters
+  name: string;
+  short: string;
+  stream: StreamId;
+  semester: number;
+  code?: string; // real syllabus code where known (content pack only)
+  cover: string; // css colour for the notebook cover
+  tagline: string;
+  hasContent: boolean;
+  contentId?: string; // id into data.ts Subject when hasContent
 }
 
 export interface Formula {
@@ -72,7 +91,8 @@ export interface PYQ {
   year: number;
   timesIn5: number; // frequency stamp
   marks: number;
-  outline: string[]; // model answer outline
+  outline: string[]; // model answer outline (used by War Room / search)
+  solution?: string[]; // full step-by-step model solution (PYQ dashboard)
 }
 
 export interface UserNote {

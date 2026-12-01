@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { CSE_SEM3_SUBJECTS, LIVE_PACK, isLivePack } from "@/lib/data";
+import { LIVE_PACK, isLivePack } from "@/lib/data";
+import { subjectsFor } from "@/lib/curriculum";
+import { SubjectCover } from "@/components/SubjectCover";
 import { chapterById } from "@/lib/content";
 import { getLastChapter, getProfile, getReadChapters, getSettings, getCardStates } from "@/lib/store";
 import { cardStats } from "@/lib/srs";
@@ -19,6 +21,7 @@ export default function HomePage() {
   const [examSet, setExamSet] = useState(false);
   const [lastChapter, setLastChapter] = useState<string | null>(null);
   const [readCount, setReadCount] = useState(0);
+  const [readList, setReadList] = useState<string[]>([]);
 
   useEffect(() => {
     const p = getProfile();
@@ -30,7 +33,9 @@ export default function HomePage() {
     setExamSet(Boolean(s.examDate));
     setExamDays(daysUntil(s.examDate));
     setLastChapter(getLastChapter());
-    setReadCount(getReadChapters().length);
+    const rc = getReadChapters();
+    setReadCount(rc.length);
+    setReadList(rc);
     setReady(true);
   }, []);
 
@@ -106,33 +111,26 @@ export default function HomePage() {
         </div>
       </div>
 
-      <h2 className="section-title">তোমার Subject-গুলো {live ? <Stamp tone="green" tilt={-3}>Pack Live</Stamp> : null}</h2>
-      {live ? (
-        <div className="shelf">
-          {CSE_SEM3_SUBJECTS.map((s) => (
-            <Link key={s.id} href={`/subjects/${s.id}`} className="cover" style={{ background: s.cover }}>
-              <span className="cover-code">{s.code}</span>
-              <span className="cover-name">{s.name}</span>
-              <span className="cover-tag">{s.tagline}</span>
-              <span className="cover-foot">
-                <span className="cover-count">{s.chapters.length} অধ্যায়</span>
-                <IconArrow size={18} />
-              </span>
-            </Link>
-          ))}
-        </div>
-      ) : (
-        <div className="sheet">
+      <h2 className="section-title">
+        তোমার Subject-গুলো {live ? <Stamp tone="green" tilt={-3}>Pack Live</Stamp> : null}
+      </h2>
+      <div className="shelf">
+        {subjectsFor(profile?.stream ?? LIVE_PACK.stream, profile?.semester ?? LIVE_PACK.semester).map((entry) => (
+          <SubjectCover key={entry.id} entry={entry} readChapters={readList} />
+        ))}
+      </div>
+      {!live ? (
+        <div className="sheet" style={{ marginTop: 16 }}>
           <p style={{ margin: 0, lineHeight: 1.75 }}>
-            তোমার {profile?.stream} Semester {profile?.semester}-এর পূর্ণ notes-pack এখনো তৈরি হয়নি — এই মুহূর্তে live pack শুধু{" "}
-            <b>{LIVE_PACK.stream} Semester {LIVE_PACK.semester}</b>-এর। সেটা demo হিসেবে দেখতে পারো, আর তোমার নিজের Notebook ও নিচের
-            tools গুলো সব stream-এর জন্যই কাজ করে।
+            উপরে এগুলোই তোমার <b>{profile?.stream} Semester {profile?.semester}</b>-এর আসল subject — প্রতিটার নিজের পাতা আছে,
+            আর নিজের Notebook-এ সবগুলোর নামে note লেখা যায়। অধ্যায়ভিত্তিক পূর্ণ notes-pack এই মুহূর্তে live শুধু{" "}
+            <b>{LIVE_PACK.stream} Semester {LIVE_PACK.semester}</b>-এর — বাকি pack গুলো ধাপে ধাপে আসছে, ভুয়া কিছু দেখানো হবে না।
           </p>
           <div className="btn-row">
-            <Link href="/subjects" className="btn ghost small">Demo pack দেখো</Link>
+            <Link href="/subjects" className="btn ghost small">পুরো তাক + stream বদলাও</Link>
           </div>
         </div>
-      )}
+      ) : null}
 
       <h2 className="section-title">সব যন্ত্রপাতি এক জায়গায়</h2>
       <div className="quick-grid">

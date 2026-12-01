@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { CSE_SEM3_SUBJECTS, subjectById } from "@/lib/data";
-import { getNotes, saveNotes } from "@/lib/store";
-import type { UserNote } from "@/lib/types";
+import { curriculumById, subjectsFor } from "@/lib/curriculum";
+import { getNotes, getProfile, saveNotes } from "@/lib/store";
+import type { Profile, UserNote } from "@/lib/types";
 import { EmptyState, LoadingPaper, PageHead } from "@/components/ui";
 import { IconSearch } from "@/components/icons";
 
@@ -21,10 +21,52 @@ export default function NotebookPage() {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
+  const [profile, setProfile] = useState<Profile | null>(null);
 
   useEffect(() => {
     setNotes(getNotes());
+    setProfile(getProfile());
+    // Arriving from a subject page (/notebook?subject=<id>) opens a fresh
+    // note already filed under that subject — any curriculum subject works.
+    const wanted = new URLSearchParams(window.location.search).get("subject");
+    if (wanted && curriculumById(wanted)) {
+      setDraft({ subjectId: wanted, title: "", body: "" });
+    }
   }, []);
+
+  /** Subjects offered in the note form: the student's own shelf first,
+   *  then the live CSE Sem 3 pack, deduped — plus the draft's own subject
+   *  if it came from somewhere else (e.g. a browsed subject page). */
+  const subjectOptions = useMemo(() => {
+    const seen = new Set<string>();
+    const out: { id: string; name: string; group: string }[] = [];
+    const push = (id: string, name: string, group: string) => {
+      if (seen.has(id)) return;
+      seen.add(id);
+      out.push({ id, name, group });
+    };
+    if (profile) {
+      subjectsFor(profile.stream, profile.semester).forEach((s) =>
+        push(s.id, s.name, `আমার subjects (${profile.stream} · Sem ${profile.semester})`)
+      );
+    }
+    subjectsFor("CSE", 3).forEach((s) => push(s.id, s.name, "Live pack (CSE Sem 3)"));
+    if (draft && draft.subjectId !== "general") {
+      const e = curriculumById(draft.subjectId);
+      if (e) push(e.id, e.name, "এই subject");
+    }
+    return out;
+  }, [profile, draft]);
+
+  const groups = useMemo(() => {
+    const map = new Map<string, { id: string; name: string }[]>();
+    subjectOptions.forEach((o) => {
+      const arr = map.get(o.group) ?? [];
+      arr.push({ id: o.id, name: o.name });
+      map.set(o.group, arr);
+    });
+    return [...map.entries()];
+  }, [subjectOptions]);
 
   const filtered = useMemo(() => {
     if (!notes) return [];
@@ -84,8 +126,12 @@ export default function NotebookPage() {
             <label htmlFor="nb-subject">Subject</label>
             <select id="nb-subject" className="select" value={draft.subjectId} onChange={(e) => setDraft({ ...draft, subjectId: e.target.value })}>
               <option value="general">সাধারণ (General)</option>
-              {CSE_SEM3_SUBJECTS.map((s) => (
-                <option key={s.id} value={s.id}>{s.name}</option>
+              {groups.map(([group, items]) => (
+                <optgroup key={group} label={group}>
+                  {items.map((s) => (
+                    <option key={s.id} value={s.id}>{s.name}</option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>
@@ -112,7 +158,7 @@ export default function NotebookPage() {
               <div style={{ minWidth: 0 }}>
                 <h3>{n.title}</h3>
                 <p style={{ color: "var(--pencil)", fontSize: "0.8rem", margin: "2px 0 6px" }}>
-                  {n.subjectId === "general" ? "সাধারণ" : subjectById(n.subjectId)?.short ?? n.subjectId} ·{" "}
+                  {n.subjectId === "general" ? "সাধারণ" : curriculumById(n.subjectId)?.short ?? n.subjectId} ·{" "}
                   {new Date(n.updatedAt).toLocaleDateString("bn-IN", { day: "numeric", month: "short" })}
                 </p>
                 <p>{n.body || <i style={{ color: "var(--pencil)" }}>(খালি note)</i>}</p>

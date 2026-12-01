@@ -28,6 +28,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         heading: "Stack-এর Applications",
+        hot: true,
         body: [
           "Expression evaluation stack-এর সবচেয়ে পরীক্ষিত application। Infix (A+B) কে postfix (AB+)-এ বদলাতে Shunting-yard পদ্ধতি ব্যবহার হয়, তারপর postfix evaluate করতে একটা stack-ই যথেষ্ট: operand পেলে push, operator পেলে দুটো pop করে হিসাব করে ফল push।",
           "এছাড়া function call-এর call stack, undo/redo, parenthesis matching, আর recursion-এর ভিতরের কাজ — সবই stack দিয়ে হয়। Recursion আসলে system stack-এ প্রতিটা call-এর local variable জমিয়ে রাখে।",
@@ -42,6 +43,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         heading: "Queue — FIFO ধারণা",
+        hot: true,
         body: [
           "Queue-তে insertion হয় rear প্রান্তে (enqueue) আর deletion হয় front প্রান্ত থেকে (dequeue) — FIFO (First In, First Out)। সাধারণ array queue-তে dequeue-এর পর সামনের জায়গা ফাঁকা পড়ে থাকে, এই অপচয় দূর করতেই circular queue আসে, যেখানে rear আর front গোল হয়ে ঘোরে: rear = (rear + 1) % MAX।",
           "Priority queue-তে element তার priority অনুযায়ী বের হয়, arrival order অনুযায়ী নয়। Deque (double-ended queue)-তে দুই প্রান্তেই insertion/deletion করা যায়।",
@@ -78,6 +80,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         heading: "Binary Search Tree (BST)",
+        hot: true,
         body: [
           "BST-তে প্রতিটা node-এর জন্য: left subtree-র সব value < node-এর value < right subtree-র সব value। এই একটা নিয়মের জন্যই search, insert, delete গড়ে O(log n) হয় — প্রতিটা তুলনায় অর্ধেক অংশ বাদ পড়ে যায়।",
           "কিন্তু element যদি sorted order-এ insert করা হয় (যেমন 1,2,3,4,5), tree একদিকে হেলে গিয়ে linked list হয়ে যায় — তখন complexity O(n)। এই সমস্যার সমাধান balanced tree (AVL, Red-Black), যেখানে rotation দিয়ে height নিয়ন্ত্রণে রাখা হয়।",
@@ -114,6 +117,7 @@ export const CHAPTERS: Chapter[] = [
     sections: [
       {
         heading: "Sorting Algorithms তুলনা",
+        hot: true,
         body: [
           "Bubble sort পাশাপাশি দুটো element তুলনা করে ভুল ক্রমে থাকলে swap করে — প্রতি pass-এ সবচেয়ে বড়টা শেষে চলে যায়। Selection sort প্রতি pass-এ সবচেয়ে ছোটটা খুঁজে সামনে বসায়। Insertion sort card সাজানোর মতো — প্রতিটা element তার সঠিক জায়গায় ঢুকিয়ে দেয়, প্রায়-sorted data-তে এটা সবচেয়ে দ্রুত।",
           "Merge sort divide & conquer: array অর্ধেক করে sort করে merge করা, সবসময় O(n log n) কিন্তু অতিরিক্ত O(n) জায়গা লাগে। Quick sort pivot-কে কেন্দ্র করে partition করে; গড়ে O(n log n) হলেও pivot খারাপ হলে O(n²)।",
@@ -166,6 +170,7 @@ export const CHAPTERS: Chapter[] = [
     sections: [
       {
         heading: "সংখ্যা পদ্ধতি ও রূপান্তর",
+        hot: true,
         body: [
           "Computer-এর ভিতরের ভাষা binary (base 2)। Decimal থেকে binary করতে বারবার 2 দিয়ে ভাগ করে ভাগশেষগুলো উল্টো ক্রমে সাজাতে হয়; ভগ্নাংশের জন্য বারবার 2 দিয়ে গুণ। Octal (base 8) আর hexadecimal (base 16) হলো binary-র সংক্ষিপ্ত রূপ — প্রতি 3 bit = 1 octal digit, প্রতি 4 bit = 1 hex digit।",
           "Signed সংখ্যা রাখার তিন পদ্ধতি: sign-magnitude, 1's complement (bit উল্টে দেওয়া), আর 2's complement (1's complement + 1)। আধুনিক সব computer 2's complement ব্যবহার করে, কারণ এতে শূন্যের একটাই রূপ আর subtraction-ও addition দিয়ে হয়ে যায়।",
@@ -216,6 +221,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         heading: "Pipelining",
+        hot: true,
         body: [
           "Pipelining-এ একাধিক instruction-এর আলাদা আলাদা ধাপ একই সঙ্গে চলতে থাকে — একটা execute হচ্ছে, পরেরটা decode, তার পরেরটা fetch। kটা stage আর nটা instruction হলে মোট সময় ≈ (k + n − 1) cycle, যেখানে pipeline ছাড়া লাগত k×n cycle। আদর্শ speedup = k।",
           "Hazard তিন রকম: structural (একই hardware দুটো ধাপে চাই), data (আগের ফল না এলে পরেরটা আটকে), control (branch-এ কোন instruction আসবে অনিশ্চিত)। Data hazard কমাতে forwarding/bypassing ব্যবহার হয় — ফল register-এ লেখার আগেই পরের stage-এ পাঠিয়ে দেওয়া।",
@@ -239,6 +245,7 @@ export const CHAPTERS: Chapter[] = [
     sections: [
       {
         heading: "মৌলিক ও Universal Gates",
+        hot: true,
         body: [
           "AND, OR, NOT হলো মৌলিক gate। NAND আর NOR-কে universal gate বলা হয়, কারণ শুধু NAND দিয়েই (বা শুধু NOR দিয়ে) যেকোনো Boolean function বানানো যায় — NOT, AND, OR সবই NAND-এর জোড়া-জোড়া সাজালে পাওয়া যায়। XOR দেয় A⊕B = A'B + AB' — দুটো input আলাদা হলেই output 1।",
           "Exam-এ প্রিয় প্রশ্ন: 'শুধু NAND দিয়ে X gate বানাও' আর truth table থেকে SOP বের করা। NAND = AND-এর উল্টো, NOR = OR-এর উল্টো — এই এক লাইন মনে রাখলেই অর্ধেক কাজ শেষ।",
@@ -275,6 +282,7 @@ export const CHAPTERS: Chapter[] = [
     sections: [
       {
         heading: "Latch থেকে Flip-Flop",
+        hot: true,
         body: [
           "Sequential circuit-এর output বর্তমান input + আগের অবস্থা (memory) দুটোর উপর নির্ভর করে। 1 bit মনে রাখার একক হলো flip-flop। SR latch-এ S=R=1 অবস্থাটা নিষিদ্ধ (দুটো output-ই একই হয়ে যায়)। Clock-এর edge-এ অবস্থা বদলালে সেটা flip-flop, level-এ বদলালে latch।",
           "D flip-flop clock edge-এ input D-কেই ধরে রাখে (Q(next) = D) — তাই data storage-এ এটাই রাজা। JK flip-flop SR-এর নিষিদ্ধ অবস্থাটাকে toggle-এ বদলে দিয়েছে: J=K=1 হলে output উল্টে যায়। T flip-flop প্রতি clock-এ toggle করে — counter-এর প্রাণ।",
@@ -289,6 +297,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         heading: "Counters ও Registers",
+        hot: true,
         body: [
           "Counter হলো flip-flop-এর সারি যা clock pulse গুনে। Asynchronous (ripple) counter-এ একটার output পরেরটার clock — সহজ কিন্তু ধীর, কারণ delay জমতে থাকে। Synchronous counter-এ সবাই একই clock পায় — দ্রুত, কিন্তু circuit জটিল। nটা flip-flop দিয়ে সর্বোচ্চ 2^n পর্যন্ত (mod-2^n) গোনা যায়।",
           "Register হলো bit-এর দল জমিয়ে রাখা; shift register প্রতি clock-এ bit গুলোকে এক ঘর সরায় — serial-to-parallel রূপান্তরে কাজে লাগে।",
@@ -326,6 +335,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         heading: "Bayes' Theorem",
+        hot: true,
         body: [
           "Bayes' theorem ফলাফল দেখে কারণের সম্ভাবনা বের করে: P(Ai|E) = P(E|Ai)·P(Ai) / Σ P(E|Aj)·P(Aj)। ভাগের নিচের অংশটা total probability — E সবগুলো পথে ঘটার মোট সম্ভাবনা।",
           "ক্লাসিক exam pattern: দুটো/তিনটে ব্যাগ বা মেশিন থেকে একটা ত্রুটিপূর্ণ জিনিস বের হলো — সেটা কোন ব্যাগ/মেশিন থেকে এসেছে তার সম্ভাবনা। ধাপ: (1) prior P(Ai) লেখো, (2) likelihood P(E|Ai) লেখো, (3) total probability বের করো, (4) Bayes লাগাও।",
@@ -362,6 +372,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         heading: "Binomial ও Poisson Distribution",
+        hot: true,
         body: [
           "Binomial: nটা স্বাধীন চেষ্টা, প্রতিবার সাফল্যের সম্ভাবনা p। P(X = k) = C(n,k) p^k (1−p)^(n−k); mean = np, variance = npq। শর্ত: চেষ্টার সংখ্যা নির্দিষ্ট, প্রতিবার p একই, চেষ্টাগুলো স্বাধীন।",
           "Poisson: নির্দিষ্ট সময়/এলাকায় ঘটনার সংখ্যা গোনা হয়, গড় হার λ জানা থাকে। P(X = k) = e^(−λ) λ^k / k!; এখানে mean = variance = λ। n বড় আর p খুব ছোট হলে binomial-এর সীমা হিসেবে Poisson আসে (λ = np)।",
@@ -376,6 +387,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         heading: "Normal Distribution",
+        hot: true,
         body: [
           "Normal distribution ঘণ্টা-আকৃতির (bell curve), mean μ আর standard deviation σ দিয়ে পুরোপুরি নির্ধারিত, আর বক্ররেখার নিচের মোট ক্ষেত্রফল = 1। যেকোনো normal-কে standard normal-এ (μ=0, σ=1) বদলানো যায়: Z = (X − μ)/σ, তারপর Z-table থেকে ক্ষেত্রফল পড়া হয়।",
           "Empirical rule: μ±σ-এর মধ্যে ~68%, μ±2σ-তে ~95%, μ±3σ-তে ~99.7% মান থাকে। Exam-এ 'কত শতাংশ ছাত্র ...' জাতীয় প্রশ্ন এই নিয়ম আর Z-table দিয়েই হয়।",

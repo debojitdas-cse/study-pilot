@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { STREAMS, isLivePack, subjectNamesFor } from "@/lib/data";
+import { STREAMS, isLivePack } from "@/lib/data";
+import { curriculumNamesFor } from "@/lib/curriculum";
 import { getProfile, saveProfile } from "@/lib/store";
 import type { StreamId } from "@/lib/types";
 import { IconPlane } from "@/components/icons";
@@ -23,7 +24,7 @@ export default function OnboardingPage() {
     }
   }, []);
 
-  const subjects = subjectNamesFor(stream, semester);
+  const subjects = curriculumNamesFor(stream, semester);
   const live = isLivePack(stream, semester);
 
   const submit = (e: React.FormEvent) => {
@@ -96,8 +97,9 @@ export default function OnboardingPage() {
             </p>
           ) : (
             <p className="msg info" style={{ marginTop: 12 }}>
-              সত্যি কথা: এখন পর্যন্ত পূর্ণ notes-pack তৈরি শুধু <b>CSE Semester 3</b>-এর জন্য। তোমার pack টা শীঘ্রই আসছে —
-              ততদিন CSE Sem 3-এর pack-টা demo হিসেবে ঘুরে দেখতে পারো, আর নিজের Notebook, Formula search ও Revision নিজের মতো ব্যবহার করা যাবে।
+              সত্যি কথা: উপরের সব subject-ই তোমার তাকে নিজের পাতা নিয়ে সেজে যাবে, আর প্রতিটার নামে নিজের Notebook-এ
+              note লেখা যাবে। তবে অধ্যায়ভিত্তিক পূর্ণ notes-pack এখন পর্যন্ত তৈরি শুধু <b>CSE Semester 3</b>-এর জন্য —
+              তোমার pack টা ধাপে ধাপে আসছে, ততদিন CSE Sem 3-এর pack-টা demo হিসেবে ঘুরে দেখতে পারো।
             </p>
           )}
         </div>
